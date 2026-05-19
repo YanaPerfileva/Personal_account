@@ -7,5 +7,9 @@ namespace PersonalAccount.Services
     {
         public async Task<StudentModel?> GetByIdAsync(int id) =>
             await students.GetByIdAsync(id);
+
+        public async Task UpdateByIdAsync(int id, StudentModel student)=>
+            await students.UpdateByIdAsync(id, student);
+        
     }
 }

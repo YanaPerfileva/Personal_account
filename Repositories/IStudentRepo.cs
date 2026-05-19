@@ -8,5 +8,7 @@ namespace PersonalAccount.Repositories
 
         public Task<T?> GetByIdAsync(int id);
 
+        Task UpdateByIdAsync(int id, StudentModel student);
+
     }
 }
