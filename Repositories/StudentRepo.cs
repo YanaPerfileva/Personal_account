@@ -17,4 +17,12 @@ public class StudentRepo<T>(AppDbContext context, IMapper<StudentEntity, T> mapp
             .FirstOrDefaultAsync(entity => entity.Email == email);
         return mapper.ToModel(entity);
     }
+
+    public async Task<T?> GetByIdAsync(int id)
+    {
+        var entity = await Students
+           .AsNoTracking()
+           .FirstOrDefaultAsync(entity => entity.Id == id);
+        return mapper.ToModel(entity);
+    }
 }
