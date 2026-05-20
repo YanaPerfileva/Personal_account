@@ -1,0 +1,28 @@
+﻿@model StudentEditViewModel
+
+<h2>Редактирование профиля</h2>
+
+<form method="post" asp-action="Edit">
+
+    <div>
+        <label asp-for="FullName">ФИО</label>
+        <input asp-for="FullName" />
+        <span asp-validation-for="FullName"></span>
+    </div>
+
+    <div>
+        <label asp-for="GroupName">Группа</label>
+        <input asp-for="GroupName" />
+        <span asp-validation-for="GroupName"></span>
+    </div>
+
+    <div>
+        <label asp-for="PhotoUrl">Ссылка на фото</label>
+        <input asp-for="PhotoUrl" placeholder="https://..." />
+        <span asp-validation-for="PhotoUrl"></span>
+    </div>
+
+    <br />
+    <button type="submit">Сохранить</button>
+    <button type="button" onclick="location.href='@Url.Action("Index")'">Отмена</button>
+</form>
