@@ -1,4 +1,7 @@
-﻿namespace PersonalAccount.Models;
+﻿using PersonalAccount.Enums;
+
+namespace PersonalAccount.Models;
+
 
 public class AccountModel
 {
@@ -6,4 +9,6 @@ public class AccountModel
 
     public string PasswordHash { get; set; } = string.Empty;
     public string Email { get; set; } = string.Empty;
+
+    public AccountRole Role { get; set; } = AccountRole.Admin;
 }
