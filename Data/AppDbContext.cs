@@ -1,4 +1,5 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿using System.Reflection.Emit;
+using Microsoft.EntityFrameworkCore;
 using PersonalAccount.Data.Entities;
 
 namespace PersonalAccount.Data;
@@ -95,6 +96,33 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
                 .WithMany(student => student.ConfirmationTokens)
                 .HasForeignKey(token => token.AccountId)
                 .OnDelete(DeleteBehavior.Cascade);
+        });
+
+        builder.Entity<AccountEntity>(entity =>
+        {
+            entity.ToTable("accounts");
+            entity.HasKey(account => account.Id);
+
+            entity.HasIndex(account => account.Email)
+                .IsUnique();
+
+            entity.Property(account => account.Id)
+                .HasColumnName("id")
+                .ValueGeneratedOnAdd();
+
+            entity.Property(account => account.Email)
+                .HasColumnName("email")
+                .HasMaxLength(255)
+                .IsRequired();
+
+            entity.Property(account => account.PasswordHash)
+                .HasColumnName("password_hash")
+                .IsRequired();
+
+            
+            entity.Property(account => account.Role)
+                .HasColumnName("role")
+                .IsRequired();
         });
     }
 }
