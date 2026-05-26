@@ -1,4 +1,6 @@
-﻿namespace PersonalAccount.Data.Entities;
+﻿using PersonalAccount.Enums;
+
+namespace PersonalAccount.Data.Entities;
 
 public class AccountEntity
 {
@@ -8,4 +10,5 @@ public class AccountEntity
     
     public string Email { get; set; } = string.Empty;
     public string PasswordHash { get; set; } = string.Empty;
+    public AccountRole Role { get; set; } 
 }

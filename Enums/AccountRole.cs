@@ -1,6 +1,8 @@
 ﻿namespace PersonalAccount.Enums
 {
-    public class AccountRole
+    public enum AccountRole
     {
+        Admin,
+        Student
     }
 }

@@ -36,15 +36,16 @@ namespace PersonalAccount
             builder.Services.AddDbContext<AppDbContext>(options =>
                 options.UseSqlite(builder.Configuration.GetConnectionString("SqliteDefaultConnection")));
 
-            builder.Services.Configure<SmtpSettings>(builder.Configuration.GetSection("Smtp"));
             
+            builder.Services.Configure<SmtpSettings>(builder.Configuration.GetSection("Smtp"));
+            builder.Services.Configure<DbBootstrapSettings>(builder.Configuration.GetSection(key: "DbBootstrap"));
             // Services
             builder.Services.AddScoped<IStudentAuthService, StudentAuthService>();
             builder.Services.AddScoped<IStudentCabinetService, StudentCabinetService>();
             builder.Services.AddScoped<IConfirmationTokenService, ConfirmationTokenService>();
             builder.Services.AddScoped<IEmailSender, EmailSender>();
             if (builder.Environment.IsDevelopment())
-                builder.Services.AddScoped<DbSeeder>();
+                builder.Services.AddScoped<DbBootstrap>();
             
             // Repositories
             builder.Services.AddScoped<IAccountRepo, AccountRepo>();
@@ -65,7 +66,7 @@ namespace PersonalAccount
             if (app.Environment.IsDevelopment())
             {
                 using var scope = app.Services.CreateScope();
-                var seeder = scope.ServiceProvider.GetRequiredService<DbSeeder>();
+                var seeder = scope.ServiceProvider.GetRequiredService<DbBootstrap>();
                 await seeder.SeedAsync();
             }
             else
