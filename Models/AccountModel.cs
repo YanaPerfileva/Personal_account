@@ -10,5 +10,5 @@ public class AccountModel
     public string PasswordHash { get; set; } = string.Empty;
     public string Email { get; set; } = string.Empty;
 
-    public AccountRoles Role { get; set; } = AccountRoles.Admin;
+    public AccountRoles Role { get; set; } 
 }

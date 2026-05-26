@@ -25,6 +25,10 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
             entity.Property(account => account.Id)
                 .HasColumnName("id")
                 .ValueGeneratedOnAdd();
+
+            entity.Property(account => account.Role)
+            .HasColumnName("role")
+            .IsRequired();
             
             entity.Property(account => account.Email)
                 .HasColumnName("email")
@@ -98,31 +102,6 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
                 .OnDelete(DeleteBehavior.Cascade);
         });
 
-        builder.Entity<AccountEntity>(entity =>
-        {
-            entity.ToTable("accounts");
-            entity.HasKey(account => account.Id);
-
-            entity.HasIndex(account => account.Email)
-                .IsUnique();
-
-            entity.Property(account => account.Id)
-                .HasColumnName("id")
-                .ValueGeneratedOnAdd();
-
-            entity.Property(account => account.Email)
-                .HasColumnName("email")
-                .HasMaxLength(255)
-                .IsRequired();
-
-            entity.Property(account => account.PasswordHash)
-                .HasColumnName("password_hash")
-                .IsRequired();
-
-            
-            entity.Property(account => account.Role)
-                .HasColumnName("role")
-                .IsRequired();
-        });
+        
     }
 }

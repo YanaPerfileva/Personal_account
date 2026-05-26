@@ -11,7 +11,7 @@ using PersonalAccount.Data;
 namespace PersonalAccount.Migrations
 {
     [DbContext(typeof(AppDbContext))]
-    [Migration("20260525101438_AddRoleSystem")]
+    [Migration("20260526202034_AddRoleSystem")]
     partial class AddRoleSystem
     {
         /// <inheritdoc />

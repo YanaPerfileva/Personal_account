@@ -7,31 +7,31 @@ using PersonalAccount.Services.Cabinet;
 using PersonalAccount.Services.Confirmation;
 using PersonalAccount.Utils;
 using PersonalAccount.ViewModels;
-
 namespace PersonalAccount.Controllers;
 
-[Authorize(Roles = AccountRoleConstants.Administrator)]
+[Authorize]
 public class CabinetController(IStudentCabinetService cabinet, IConfirmationTokenService confirmation) : Controller
 {
     [HttpGet]
     public async Task<IActionResult> Index()
     {
-        var accountId = User.GetId();
-        var accountEmail = User.GetEmail();
-        if (accountId == null || accountEmail == null) return RedirectToAction("Error", "Home");
-        var student = await cabinet.GetByAccountIdAsync(accountId.Value);
-        if (student == null ) return RedirectToAction("Error", "Home");
-        
-        var isEmailConfirmed = await confirmation.HasAnyConfirmedTokenAsync(student.Id);
-        
-        return View(new StudentCabinetViewModel
+        var role = User.GetRole();
+        if (role == null) return RedirectToAction("Error", "Home");
+
+        return role.Value switch
         {
-            Email =  accountEmail,
-            FullName = student.FullName,
-            GroupName =  student.GroupName,
-            PhotoUrl = student.PhotoUrl?.ToString(),
-            IsEmailConfirmed = isEmailConfirmed
-        });
+            AccountRoles.Administrator => RedirectToAction("Administrator"),
+            AccountRoles.Student => RedirectToAction("Student"),
+            _ => throw new ArgumentOutOfRangeException()
+        };
+    }
+
+    [HttpGet]
+    [Authorize(Roles = AccountRoleConstants.Administrator)]
+
+    public async Task<IActionResult> Administrator()
+    {
+        return View();
     }
 
     [HttpGet]

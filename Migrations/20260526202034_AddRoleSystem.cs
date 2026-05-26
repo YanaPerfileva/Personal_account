@@ -10,20 +10,13 @@ namespace PersonalAccount.Migrations
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
         {
-            migrationBuilder.AddColumn<int>(
-                name: "role",
-                table: "accounts",
-                type: "INTEGER",
-                nullable: false,
-                defaultValue: 0);
+
         }
 
         /// <inheritdoc />
         protected override void Down(MigrationBuilder migrationBuilder)
         {
-            migrationBuilder.DropColumn(
-                name: "role",
-                table: "accounts");
+
         }
     }
 }
