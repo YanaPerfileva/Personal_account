@@ -11,6 +11,11 @@ public class StudentProfileRepo(AppDbContext context, IMapper<StudentProfileEnti
 {
     private DbSet<StudentProfileEntity> StudentProfiles => context.StudentProfiles;
 
+    public async Task<List<StudentProfileModel>> GetAllAsync()
+    {
+       return await StudentProfiles.AsNoTracking().Select(entity =>mapper.ToModel(entity)).ToListAsync();
+    }
+
     public async Task<StudentProfileModel?> GetByAccountIdAsync(int accountId)
     {
         var entity = await StudentProfiles
@@ -19,4 +24,6 @@ public class StudentProfileRepo(AppDbContext context, IMapper<StudentProfileEnti
         
         return entity == null ? null : mapper.ToModel(entity);
     }
+
+
 }

@@ -10,7 +10,7 @@ using PersonalAccount.ViewModels;
 namespace PersonalAccount.Controllers;
 
 [Authorize]
-public class CabinetController(IStudentCabinetService cabinet, IConfirmationTokenService confirmation) : Controller
+public class CabinetController(IStudentCabinetService studentCabinet, IAdminCabinetService adminCabinet, IConfirmationTokenService confirmation) : Controller
 {
     [HttpGet]
     public async Task<IActionResult> Index()
@@ -31,7 +31,27 @@ public class CabinetController(IStudentCabinetService cabinet, IConfirmationToke
 
     public async Task<IActionResult> Administrator()
     {
-        return View();
+        var accounts = await adminCabinet.GetAllStudentAccounts();
+        var profiles = await adminCabinet.GetAllStudentProfiles();
+
+        var viewModels = profiles.Select(profiles => new AdminCabinetStudentViewModel
+        {
+            Email = accounts[profiles.Id].Email,
+            FullName = profiles.FullName,
+            GroupName = profiles.GroupName,
+            PhotoUrl = profiles.PhotoUrl?.ToString(),
+        });
+        return View(new AdminCabinetViewModel
+        {
+            Students = profiles.Select(profiles => new AdminCabinetStudentViewModel
+            {
+                Email = accounts[profiles.Id].Email,
+                FullName = profiles.FullName,
+                GroupName = profiles.GroupName,
+                PhotoUrl = profiles.PhotoUrl?.ToString(),
+            }).ToList()
+
+        });
     }
 
     [HttpGet]
@@ -42,7 +62,7 @@ public class CabinetController(IStudentCabinetService cabinet, IConfirmationToke
         var accountId = User.GetId();
         var accountEmail = User.GetEmail();
         if (accountId == null || accountEmail == null) return RedirectToAction("Error", "Home");
-    var student = await cabinet.GetByAccountIdAsync(accountId.Value);
+    var student = await studentCabinet.GetByAccountIdAsync(accountId.Value);
         if (student == null ) return RedirectToAction("Error", "Home");
 
     var isEmailConfirmed = await confirmation.HasAnyConfirmedTokenAsync(student.Id);

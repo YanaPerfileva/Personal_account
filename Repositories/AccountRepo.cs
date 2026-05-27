@@ -1,6 +1,7 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using PersonalAccount.Data;
 using PersonalAccount.Data.Entities;
+using PersonalAccount.Enums;
 using PersonalAccount.Mappers;
 using PersonalAccount.Models;
 
@@ -9,6 +10,16 @@ namespace PersonalAccount.Repositories;
 public class AccountRepo(AppDbContext context, IMapper<AccountEntity, AccountModel> mapper) : IAccountRepo
 {
     private DbSet<AccountEntity> Accounts => context.Accounts;
+
+    public Task<List<AccountModel>> GetAllByRoleAsync(AccountRoles role)
+    {
+        return Accounts
+            .AsNoTracking()
+            
+            .Where(entity => entity.Role == role)
+            .Select(entity => mapper.ToModel(entity))
+            .ToListAsync();
+    }
 
     public async Task<AccountModel?> GetByEmailAsync(string email)
     {

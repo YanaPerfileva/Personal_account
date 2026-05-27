@@ -3,6 +3,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
 using PersonalAccount.Data;
 using PersonalAccount.Data.Entities;
+using PersonalAccount.Enums;
 using PersonalAccount.Mappers;
 using PersonalAccount.Models;
 using PersonalAccount.Utils;
@@ -19,13 +20,14 @@ public class DbBootstrap(
     private DbBootstrapSettings _settings = options.Value;
     public async Task SeedAsync()
     {
-        await context.Database.MigrateAsync();
+        
         var hasStudents = await context.StudentProfiles.AnyAsync();
         if (hasStudents) return;
 
         var account = new AccountModel
         {
-            Email = _settings.Email
+            Email = _settings.Email,
+          
         };
 
         var accountEntity = accountMapper.ToEntity(account);

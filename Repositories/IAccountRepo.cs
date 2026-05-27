@@ -1,4 +1,5 @@
-﻿using PersonalAccount.Models;
+﻿using PersonalAccount.Enums;
+using PersonalAccount.Models;
 
 namespace PersonalAccount.Repositories
 {
@@ -6,5 +7,8 @@ namespace PersonalAccount.Repositories
     {
         public Task<AccountModel?> GetByEmailAsync(string email);
         public Task<AccountModel?> GetByIdAsync(int id);
+        
+        public Task<List<AccountModel>> GetAllByRoleAsync(AccountRoles role);
+    
     }
 }
