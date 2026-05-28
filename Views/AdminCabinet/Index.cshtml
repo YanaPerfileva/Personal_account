@@ -18,8 +18,27 @@
             <span mb-1 text-primary>@student.Email</span>
                 <span mb-1>@student.FullName</span>
                 <span mb-1>@student.GroupName</span>
-       
-        </div>
-    }
+                
+                <div class="mb-0">
+                    <span class="badges @(student.IsEmailConfirmed ? "bg-success" : "bg-warning")">
+                    @(student.IsEmailConfirmed ? "Почта подтверждена" : "Почта не подтверждена")
+                </span>
+            </div>
+
+            @if (!student.IsEmailConfirmed)
+            {
+                <form method="post"
+                      asp-action="ConfirmStudentEmail"
+                      class="d-inline">
+                    <input type="hidden" name="accountId" value="@student.AccountId" />
+                    @Html.AntiForgeryToken()
+                    <button type="submit" class="w-100">
+                        Подтвердить почту 
+                    </button>
+                </form>
+            }
+     </div>
+    } 
     </div>
 </div>
+

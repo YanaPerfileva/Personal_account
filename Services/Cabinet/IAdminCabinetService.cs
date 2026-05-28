@@ -6,6 +6,8 @@ namespace PersonalAccount.Services.Cabinet
     {
         Task<Dictionary<int, AccountModel>> GetAllStudentAccounts();
         Task<List<StudentProfileModel>> GetAllStudentProfiles();
-    
+
+        Task ConfirmStudentEmailByAdminAsync(int accountId);
+
     }
 }
